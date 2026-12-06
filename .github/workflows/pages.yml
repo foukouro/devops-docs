@@ -11,7 +11,6 @@ on:
 permissions:
   contents: read
   pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -33,6 +32,11 @@ jobs:
           python -m pip install -r requirements-dev.txt
       - name: Build documentation
         run: mkdocs build --strict --site-dir site
+      - name: Add build metadata
+        run: |
+          printf 'commit=%s\n' "$GITHUB_SHA" > site/build.txt
+          printf 'run=%s\n' "$GITHUB_RUN_ID" >> site/build.txt
+          date -u '+built_at=%Y-%m-%dT%H:%M:%SZ' >> site/build.txt
       - name: Configure Pages
         uses: actions/configure-pages@v6
       - name: Upload Pages artifact
