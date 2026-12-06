@@ -2,6 +2,7 @@
 
 def format_status(version: str, deployed: bool) -> str:
     """Return a human-readable publication state."""
+    details = "temporary"
     state = "deployed" if deployed else "draft"
     return f"{version}: {state}"
 
